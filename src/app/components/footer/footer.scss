@@ -1,0 +1,139 @@
+.footer {
+  background: var(--bg-darker);
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 4rem 0 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-section {
+  h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+  }
+
+  ul {
+    list-style: none;
+
+    li {
+      margin-bottom: 0.8rem;
+
+      a {
+        color: var(--text-gray);
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: var(--tech-blue);
+        }
+      }
+    }
+  }
+
+  .contact-list li {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+  }
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+
+  .logo-text {
+    background: linear-gradient(135deg, #0066FF, #00D4FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-accent {
+    color: white;
+  }
+}
+
+.footer-description {
+  color: var(--text-gray);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 102, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 8px;
+  color: var(--tech-blue);
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--tech-blue);
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+  }
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  p {
+    color: var(--text-gray);
+    margin: 0;
+  }
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+
+  a {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--tech-blue);
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

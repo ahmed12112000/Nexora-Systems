@@ -1,0 +1,148 @@
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Contactez-<span class="gradient-text">Nous</span></h2>
+      <p class="section-subtitle">Prêt à transformer votre vision en réalité ? Parlons-en !</p>
+    </div>
+
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="info-icon">📧</div>
+          <h3>Email</h3>
+          <a href="mailto:ahmedmghaieth9@gmail.com">ahmedmghaieth9@gmail.com</a>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📱</div>
+          <h3>Téléphone </h3>
+          <a href="tel:+21653396182">+216 53396182</a>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🌐</div>
+          <h3>Réseaux Sociaux</h3>
+          <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">GitHub</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">⏰</div>
+          <h3>Disponibilité</h3>
+          <p>Lun - Sam: 9h00 - 18h00</p>
+          <p>Support 24/7 disponible</p>
+        </div>
+      </div>
+
+      <div class="contact-form-container">
+        <!-- Success Message Box -->
+        <div *ngIf="showSuccess" class="message-box success" [@slideIn]>
+          <div class="message-icon">✓</div>
+          <div class="message-content">
+            <h4>Message Envoyé !</h4>
+            <p>{{ successText }}</p>
+          </div>
+          <button type="button" class="close-btn" (click)="showSuccess = false">×</button>
+        </div>
+
+        <!-- Error Message Box -->
+        <div *ngIf="showError" class="message-box error" [@slideIn]>
+          <div class="message-icon">⚠</div>
+          <div class="message-content">
+            <h4>Erreur d'Envoi</h4>
+            <p>{{ errorText }}</p>
+          </div>
+          <button type="button" class="close-btn" (click)="showError = false">×</button>
+        </div>
+
+        <form class="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+          <div class="form-group">
+            <label for="name">Nom Complet *</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name"
+              [(ngModel)]="formData.name"
+              required
+              placeholder="Votre nom"
+              [disabled]="isSubmitting"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              [(ngModel)]="formData.email"
+              required
+              placeholder="votre@email.com"
+              [disabled]="isSubmitting"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone"
+              [(ngModel)]="formData.phone"
+              placeholder="+216 XX XXX XXX"
+              [disabled]="isSubmitting"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service Souhaité *</label>
+            <select 
+              id="service" 
+              name="service"
+              [(ngModel)]="formData.service"
+              required
+              [disabled]="isSubmitting"
+            >
+              <option value="">Sélectionnez un service</option>
+              <option value="Smart Automation">Smart Automation</option>
+              <option value="Application Mobile">Application Mobile</option>
+              <option value="Solution Web">Solution Web</option>
+              <option value="Systèmes Intelligents">Systèmes Intelligents</option>
+              <option value="Transformation Digitale">Transformation Digitale</option>
+              <option value="Consulting Tech">Consulting Tech</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="message">Message *</label>
+            <textarea 
+              id="message" 
+              name="message"
+              [(ngModel)]="formData.message"
+              required
+              rows="5"
+              placeholder="Décrivez votre projet..."
+              [disabled]="isSubmitting"
+            ></textarea>
+          </div>
+
+          <button 
+            type="submit" 
+            class="btn btn-primary submit-btn" 
+            [disabled]="!contactForm.form.valid || isSubmitting"
+            [class.loading]="isSubmitting"
+          >
+            <span *ngIf="!isSubmitting">Envoyer le Message</span>
+            <span *ngIf="isSubmitting" class="loading-text">
+              <span class="spinner"></span>
+              Envoi en cours...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

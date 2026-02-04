@@ -1,0 +1,50 @@
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="section-title">À Propos de <span class="gradient-text">Nexora Systems</span></h2>
+        <p class="about-description">
+          Nous sommes une société de développement logiciel spécialisée dans les technologies de pointe. 
+          Notre mission est de transformer vos idées en solutions digitales innovantes qui propulsent votre business.
+        </p>
+        <p class="about-description">
+          Avec une expertise approfondie en automatisation intelligente, développement d'applications et 
+          systèmes sur mesure, nous créons des solutions qui non seulement répondent à vos besoins actuels, 
+          mais anticipent aussi les défis de demain.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-item" *ngFor="let stat of stats">
+            <div class="stat-number">{{ stat.number }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+
+        <div class="tech-stack">
+          <h3 class="tech-title">Technologies Maîtrisées</h3>
+          <div class="tech-tags">
+            <span class="tech-tag" *ngFor="let tech of technologies">{{ tech }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="visual-card">
+          <div class="visual-icon">🎯</div>
+          <h4>Notre Vision</h4>
+          <p>Démocratiser l'accès à l'innovation technologique pour toutes les entreprises</p>
+        </div>
+        <div class="visual-card">
+          <div class="visual-icon">⚡</div>
+          <h4>Notre Approche</h4>
+          <p>Solutions sur mesure, performance maximale, innovation continue</p>
+        </div>
+        <div class="visual-card">
+          <div class="visual-icon">🤝</div>
+          <h4>Nos Valeurs</h4>
+          <p>Excellence, transparence, et engagement envers votre réussite</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
